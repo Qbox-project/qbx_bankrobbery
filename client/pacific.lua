@@ -22,7 +22,7 @@ RegisterNetEvent('qbx_bankrobbery:UseBankcardB', function()
     local isBusy = lib.callback.await('qbx_bankrobbery:server:isRobberyActive', false)
     if isBusy then return exports.qbx_core:Notify(locale('error.security_lock_active'), 'error', 5500) end
 
-    if CurrentCops < config.minPacificPolice then return exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPacificPolice}), 'error') end
+    if CurrentCops < config.minPacificPolice then return exports.qbx_core:Notify(locale('error.minimum_police_required', config.minPacificPolice), 'error') end
     if pacificConfig.isOpened then return exports.qbx_core:Notify(locale('error.bank_already_open'), 'error') end
 
     if lib.progressBar({
@@ -94,7 +94,7 @@ RegisterNetEvent('electronickit:UseElectronickit', function()
                 exports.qbx_core:Notify(locale('error.bank_already_open'), 'error')
             end
         else
-            exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPacificPolice}), 'error')
+            exports.qbx_core:Notify(locale('error.minimum_police_required', config.minPacificPolice), 'error')
         end
     else
         exports.qbx_core:Notify(locale('error.security_lock_active'), 'error', 5500)
@@ -221,7 +221,7 @@ CreateThread(function()
                         if CurrentCops >= config.minPacificPolice then
                             OpenLocker('pacific', currentLocker)
                         else
-                            exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minPacificPolice}), 'error')
+                            exports.qbx_core:Notify(locale('error.minimum_police_required', config.minPacificPolice), 'error')
                         end
                         sleep = 1000
                     end
