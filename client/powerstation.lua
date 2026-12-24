@@ -58,7 +58,7 @@ RegisterNetEvent('thermite:UseThermite', function()
                     exports.qbx_core:Notify(locale('error.fuses_already_blown'), 'error')
                 end
             else
-                exports.qbx_core:Notify(locale('error.minium_police_required', {police = config.minThermitePolice}), 'error')
+                exports.qbx_core:Notify(locale('error.minimum_police_required', config.minThermitePolice), 'error')
             end
         end
     elseif CurrentThermiteGate ~= 0 then
@@ -75,7 +75,7 @@ RegisterNetEvent('thermite:UseThermite', function()
                 amount = math.random(5, 10),
             })
         else
-            exports.qbx_core:Notify(locale('error.minium_police_required', {police = config.minThermitePolice}), 'error')
+            exports.qbx_core:Notify(locale('error.minimum_police_required', config.minThermitePolice), 'error')
         end
     end
 end)
@@ -108,7 +108,7 @@ RegisterNUICallback('thermitesuccess', function(_, cb)
         local time = 3
         local coords = GetEntityCoords(cache.ped)
         while time > 0 do
-            exports.qbx_core:Notify(locale('general.thermite_detonating_in_seconds', {time = time}))
+            exports.qbx_core:Notify(locale('general.thermite_detonating_in_seconds', time))
             Wait(1000)
             time -= 1
         end

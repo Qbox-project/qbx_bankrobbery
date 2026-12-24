@@ -29,7 +29,7 @@ RegisterNetEvent('electronickit:UseElectronickit', function()
     local isBusy = lib.callback.await('qbx_bankrobbery:server:isRobberyActive', false)
     if isBusy then return exports.qbx_core:Notify(locale('error.security_lock_active'), 'error', 5500) end
 
-    if CurrentCops < config.minFleecaPolice then return exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minFleecaPolice}), 'error') end
+    if CurrentCops < config.minFleecaPolice then return exports.qbx_core:Notify(locale('error.minimum_police_required', config.minFleecaPolice), 'error') end
     if sharedConfig.smallBanks[closestBank].isOpened then return exports.qbx_core:Notify(locale('error.bank_already_open'), 'error') end
 
     local hasItems = (exports.ox_inventory:Search('count', 'trojan_usb') > 0) and (exports.ox_inventory:Search('count', 'electronickit') > 0)
@@ -202,7 +202,7 @@ CreateThread(function()
                             if CurrentCops >= config.minFleecaPolice then
                                 OpenLocker(closestBank, currentLocker)
                             else
-                                exports.qbx_core:Notify(locale('error.minimum_police_required', {police = config.minFleecaPolice}), 'error')
+                                exports.qbx_core:Notify(locale('error.minimum_police_required', config.minFleecaPolice), 'error')
                             end
                             sleep = 1000
                         end
