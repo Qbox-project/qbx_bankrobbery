@@ -82,7 +82,7 @@ CreateThread(function()
             exports.ox_target:addBoxZone({
                 coords = paletoConfig.lockers[k].coords,
                 size = vec3(1, 1, 2),
-                rotationg = paletoConfig.heading.closed,
+                rotation = paletoConfig.heading.closed,
                 debug = config.debugPoly,
                 drawSprite = true,
                 options = {
@@ -92,7 +92,7 @@ CreateThread(function()
                         icon = 'fa-solid fa-vault',
                         distance = 1.5,
                         canInteract = function()
-                            return not isDrilling and paletoConfig.isOpened and not paletoConfig.lockers[k].isBusy and not paletoConfig.lockers[k].isopened
+                            return not isDrilling and paletoConfig.isOpened and not paletoConfig.lockers[k].isBusy and not paletoConfig.lockers[k].isOpened
                         end,
                         onSelect = function()
                             OpenLocker('paleto', k)
@@ -108,7 +108,7 @@ CreateThread(function()
                 rotation = paletoConfig.heading.closed,
                 debug = config.debugPoly,
                 onEnter = function()
-                    if not isDrilling and paletoConfig.isOpened and not paletoConfig.lockers[k].isBusy and not paletoConfig.lockers[k].isopened then
+                    if not isDrilling and paletoConfig.isOpened and not paletoConfig.lockers[k].isBusy and not paletoConfig.lockers[k].isOpened then
                         lib.showTextUI(locale('general.break_safe_open_option_drawtext'), {position = 'right-center'})
                         currentLocker = k
                     end
