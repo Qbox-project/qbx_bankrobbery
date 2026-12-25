@@ -207,8 +207,10 @@ function OpenLocker(bankId, lockerId) -- Globally Used
         end
     end
     CreateThread(function()
+        local isStressNotified = false
         while isDrilling do
-            TriggerServerEvent('hud:server:GainStress', math.random(4, 8))
+            TriggerServerEvent('hud:server:GainStress', math.random(4, 8), isStressNotified)
+            isStressNotified = true
             Wait(10000)
         end
     end)
