@@ -130,6 +130,7 @@ end)
 
 RegisterNUICallback('closethermite', function(_, cb)
     SetNuiFocus(false, false)
+    StopAnimTask(cache.ped, 'weapon@w_sp_jerrycan', 'fire', 1.0)
     cb('ok')
 end)
 
