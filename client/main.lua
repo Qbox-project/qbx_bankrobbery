@@ -68,7 +68,15 @@ end)
 function OpenLocker(bankId, lockerId) -- Globally Used
     local pos = GetEntityCoords(cache.ped)
     DropFingerprint()
-    TriggerServerEvent('qbx_bankrobbery:server:setLockerState', bankId, lockerId, 'isBusy', true)
+    local canDrill = type(bankId) == 'number' or exports.ox_inventory:Search('count', 'drill') > 0
+    if canDrill then
+        isDrilling = true
+        if not lib.callback.await('qbx_bankrobbery:server:claimLocker', false, bankId, lockerId) then
+            isDrilling = false
+            exports.qbx_core:Notify(locale('error.safe_unavailable'), 'error')
+            return
+        end
+    end
     if bankId == 'paleto' then
         local hasItem = exports.ox_inventory:Search('count', 'drill') > 0
         if hasItem then
@@ -115,6 +123,7 @@ function OpenLocker(bankId, lockerId) -- Globally Used
         else
             exports.qbx_core:Notify(locale('error.safe_too_strong'), 'error')
             TriggerServerEvent('qbx_bankrobbery:server:setLockerState', bankId, lockerId, 'isBusy', false)
+            isDrilling = false
         end
     elseif bankId == 'pacific' then
         local hasItem = exports.ox_inventory:Search('count', 'drill') > 0
@@ -161,6 +170,7 @@ function OpenLocker(bankId, lockerId) -- Globally Used
         else
             exports.qbx_core:Notify(locale('error.safe_too_strong'), 'error')
             TriggerServerEvent('qbx_bankrobbery:server:setLockerState', bankId, lockerId, 'isBusy', false)
+            isDrilling = false
         end
     else
         isDrilling = true

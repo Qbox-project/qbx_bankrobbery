@@ -218,32 +218,43 @@ RegisterNetEvent('qbx_bankrobbery:server:setBankState', function(bankId)
     changeBankState(bankId, true)
 end)
 
+---@param source number
+---@param bankId string | number
+---@param lockerId number
+---@return boolean claimed
+local function claimLocker(source, bankId, lockerId)
+    local bank, locker, bankType = getLocker(bankId, lockerId)
+    if not bank or not bank.isOpened or not isPlayerNearCoords(source, locker.coords, 3.0) then return false end
+    if locker.isOpened or locker.isBusy or lockerSessions[locker] then return false end
+    if bankType ~= 'small' and exports.ox_inventory:Search(source, 'count', 'drill') < 1 then return false end
+
+    locker.isBusy = true
+    lockerSessions[locker] = {
+        source = source,
+        startedAt = os.time(),
+        bankId = bankId,
+        lockerId = lockerId
+    }
+    TriggerClientEvent('qbx_bankrobbery:client:setLockerState', -1, bankId, lockerId, 'isBusy', true)
+    return true
+end
+
 RegisterNetEvent('qbx_bankrobbery:server:setLockerState', function(bankId, lockerId, state, bool)
     if (state ~= 'isBusy' and state ~= 'isOpened') or type(bool) ~= 'boolean' then return end
+    if state == 'isBusy' and bool then
+        claimLocker(source, bankId, lockerId)
+        return
+    end
 
     local bank, locker, bankType = getLocker(bankId, lockerId)
     if not bank or not bank.isOpened or not isPlayerNearCoords(source, locker.coords, 3.0) then return end
 
     local session = lockerSessions[locker]
     if state == 'isBusy' then
-        if bool then
-            if locker.isOpened or locker.isBusy or session then return end
-            if bankType ~= 'small' and exports.ox_inventory:Search(source, 'count', 'drill') < 1 then return end
-
-            locker.isBusy = true
-            lockerSessions[locker] = {
-                source = source,
-                startedAt = os.time(),
-                bankId = bankId,
-                lockerId = lockerId
-            }
-        else
-            if not session or session.source ~= source or locker.isOpened then return end
-            locker.isBusy = false
-            lockerSessions[locker] = nil
-        end
-
-        TriggerClientEvent('qbx_bankrobbery:client:setLockerState', -1, bankId, lockerId, 'isBusy', locker.isBusy)
+        if not session or session.source ~= source or locker.isOpened then return end
+        locker.isBusy = false
+        lockerSessions[locker] = nil
+        TriggerClientEvent('qbx_bankrobbery:client:setLockerState', -1, bankId, lockerId, 'isBusy', false)
         return
     end
 
@@ -533,6 +544,8 @@ RegisterNetEvent('thermite:StopFires', function()
 end)
 
 -- Callbacks
+lib.callback.register('qbx_bankrobbery:server:claimLocker', claimLocker)
+
 lib.callback.register('qbx_bankrobbery:server:isRobberyActive', function()
     return robberyBusy
 end)

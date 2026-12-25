@@ -7,6 +7,7 @@
     "error": {
         "cancel_message": "Cancelado",
         "safe_too_strong": "Parece que la cerradura de la caja fuerte es demasiado fuerte...",
+        "safe_unavailable": "Esta caja fuerte no se puede abrir ahora mismo",
         "missing_item": "Te falta un artículo...",
         "bank_already_open": "El banco ya está abierto...",
         "minimum_police_required": "Se necesita un mínimo de %s policías",

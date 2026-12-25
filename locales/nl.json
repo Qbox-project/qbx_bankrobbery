@@ -7,6 +7,7 @@
     "error": {
         "cancel_message": "Geannuleerd",
         "safe_too_strong": "Het slot van de kluis is te sterk...",
+        "safe_unavailable": "Deze kluis kan nu niet worden geopend",
         "missing_item": "Je mist een item...",
         "bank_already_open": "De bank is al geopend...",
         "minimum_police_required": "Minimaal %s politie nodig",
