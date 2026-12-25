@@ -2,6 +2,7 @@ local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 isLoggedIn = LocalPlayer.state.isLoggedIn
 isDrilling = false
+local isStressActive = false
 
 function DropFingerprint()
     if qbx.isWearingGloves() then return end
@@ -206,6 +207,8 @@ function OpenLocker(bankId, lockerId) -- Globally Used
             end)
         end
     end
+    if isStressActive then return end
+    isStressActive = true
     CreateThread(function()
         local isStressNotified = false
         while isDrilling do
@@ -213,6 +216,7 @@ function OpenLocker(bankId, lockerId) -- Globally Used
             isStressNotified = true
             Wait(10000)
         end
+        isStressActive = false
     end)
 end
 
