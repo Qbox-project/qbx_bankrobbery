@@ -43,7 +43,7 @@ RegisterNetEvent('qbx_bankrobbery:UseBankcardB', function()
         }
     }) then
         TriggerServerEvent('qbx_bankrobbery:server:removeBankCard', '02')
-        TriggerServerEvent('qbx_bankrobbery:server:OpenGate', 6, false)
+        TriggerServerEvent('qbx_bankrobbery:server:OpenGate', 'BigBankRedCardDoor', false)
         if copsCalled or not pacificConfig.alarm then return end
         TriggerServerEvent('qbx_bankrobbery:server:callCops', 'pacific', 0, pacificConfig.coords)
         copsCalled = true
