@@ -394,6 +394,7 @@ AddEventHandler('qbx_bankrobbery:server:SetSmallBankTimeout', function(bankId)
                 locker.rewardOwner = nil
                 lockerSessions[locker] = nil
             end
+            sharedConfig.smallBanks[bankId].isOpened = false
             TriggerClientEvent('qbx_bankrobbery:client:ResetFleecaLockers', -1, bankId)
             timeOut = false
             robberyBusy = false
