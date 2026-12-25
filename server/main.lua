@@ -247,7 +247,7 @@ RegisterNetEvent('qbx_bankrobbery:server:setLockerState', function(bankId, locke
     end
 
     local bank, locker, bankType = getLocker(bankId, lockerId)
-    if not bank or not bank.isOpened or not isPlayerNearCoords(source, locker.coords, 3.0) then return end
+    if not bank or not bank.isOpened then return end
 
     local session = lockerSessions[locker]
     if state == 'isBusy' then
@@ -258,7 +258,8 @@ RegisterNetEvent('qbx_bankrobbery:server:setLockerState', function(bankId, locke
         return
     end
 
-    if not bool or not session or session.source ~= source or os.time() - session.startedAt < 15 then return end
+    if not bool or not session or session.source ~= source or os.time() - session.startedAt < 15
+        or not isPlayerNearCoords(source, locker.coords, 3.0) then return end
     if bankType ~= 'small' and exports.ox_inventory:Search(source, 'count', 'drill') < 1 then return end
 
     locker.isOpened = true
