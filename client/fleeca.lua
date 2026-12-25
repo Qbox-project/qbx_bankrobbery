@@ -134,7 +134,7 @@ CreateThread(function()
             name = 'fleeca_'..i..'_coords_electronickit',
             coords = sharedConfig.smallBanks[i].coords,
             size = vec3(1, 1, 2),
-            rotation = sharedConfig.smallBanks[i].coords.closed,
+            rotation = sharedConfig.smallBanks[i].heading.closed,
             debug = config.debugPoly,
             onEnter = function()
                 inElectronickitZone = true
