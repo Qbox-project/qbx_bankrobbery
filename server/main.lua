@@ -258,6 +258,12 @@ RegisterNetEvent('qbx_bankrobbery:server:setLockerState', function(bankId, locke
     TriggerClientEvent('qbx_bankrobbery:client:setLockerState', -1, bankId, lockerId, 'isBusy', false)
 end)
 
+local function giveReward(source, item, amount)
+    local success, reason = exports.ox_inventory:AddItem(source, item, amount)
+    if success or reason ~= 'inventory_full' then return end
+    exports.ox_inventory:CustomDrop('Loot', {{item, amount}}, GetEntityCoords(GetPlayerPed(source)))
+end
+
 RegisterNetEvent('qbx_bankrobbery:server:recieveItem', function(rewardType, bankId, lockerId)
     local src = source
     local player = exports.qbx_core:GetPlayer(src)
@@ -281,15 +287,15 @@ RegisterNetEvent('qbx_bankrobbery:server:recieveItem', function(rewardType, bank
                 if config.rewardTypes[itemType].type == 'item' then
                     local item = config.lockerRewards['tier'..tier][math.random(#config.lockerRewards['tier'..tier])]
                     local itemAmount = math.random(item.minAmount, item.maxAmount)
-                    exports.ox_inventory:AddItem(src, item.item, itemAmount)
+                    giveReward(src, item.item, itemAmount)
                 elseif config.rewardTypes[itemType].type == 'money' then
-                    exports.ox_inventory:AddItem(src, 'black_money', math.random(20000, 30000))
+                    giveReward(src, 'black_money', math.random(20000, 30000))
                 end
             else
-                exports.ox_inventory:AddItem(src, 'security_card_01', 1)
+                giveReward(src, 'security_card_01', 1)
             end
         else
-            exports.ox_inventory:AddItem(src, 'weapon_stungun', 1)
+            giveReward(src, 'weapon_stungun', 1)
         end
     elseif rewardType == 'paleto' then
         local itemType = math.random(#config.rewardTypes)
@@ -303,15 +309,15 @@ RegisterNetEvent('qbx_bankrobbery:server:recieveItem', function(rewardType, bank
                  if config.rewardTypes[itemType].type == 'item' then
                     local item = config.lockerRewardsPaleto['tier'..tier][math.random(#config.lockerRewardsPaleto['tier'..tier])]
                     local itemAmount = math.random(item.minAmount, item.maxAmount)
-                    exports.ox_inventory:AddItem(src, item.item, itemAmount)
+                    giveReward(src, item.item, itemAmount)
                  elseif config.rewardTypes[itemType].type == 'money' then
-                    exports.ox_inventory:AddItem(src, 'black_money', math.random(10000, 40000))
+                    giveReward(src, 'black_money', math.random(10000, 40000))
                  end
             else
-                exports.ox_inventory:AddItem(src, 'security_card_02', 1)
+                giveReward(src, 'security_card_02', 1)
             end
         else
-            exports.ox_inventory:AddItem(src, 'weapon_vintagepistol', 1)
+            giveReward(src, 'weapon_vintagepistol', 1)
         end
     elseif rewardType == 'pacific' then
         local itemType = math.random(#config.rewardTypes)
@@ -328,20 +334,20 @@ RegisterNetEvent('qbx_bankrobbery:server:recieveItem', function(rewardType, bank
                     local maxAmount
                     if tier == 3 then maxAmount = 7 elseif tier == 2 then maxAmount = 18 else maxAmount = 25 end
                     local itemAmount = math.random(maxAmount)
-                    exports.ox_inventory:AddItem(src, item.item, itemAmount)
+                    giveReward(src, item.item, itemAmount)
                 elseif config.rewardTypes[itemType].type == 'money' then
-                    exports.ox_inventory:AddItem(src, 'black_money', math.random(10000, 40000))
+                    giveReward(src, 'black_money', math.random(10000, 40000))
                 end
             else
-                exports.ox_inventory:AddItem(src, 'black_money', math.random(10000, 40000))
+                giveReward(src, 'black_money', math.random(10000, 40000))
             end
         else
             local chance = math.random(1, 2)
             local odd = math.random(1, 2)
             if chance == odd then
-                exports.ox_inventory:AddItem(src, 'weapon_microsmg', 1)
+                giveReward(src, 'weapon_microsmg', 1)
             else
-                exports.ox_inventory:AddItem(src, 'weapon_minismg', 1)
+                giveReward(src, 'weapon_minismg', 1)
             end
         end
     end
