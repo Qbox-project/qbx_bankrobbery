@@ -70,8 +70,22 @@ local function getThermiteTarget(coords)
     end
 end
 
+---@param doorId integer | string ID or name of the door in ox_doorlock
+local function unlockDoor(doorId)
+    if type(doorId) == 'string' then
+        local door = exports.ox_doorlock:getDoorFromName(doorId)
+        if not door then
+            lib.print.error(('ox_doorlock has no door with the name %s, so it stays closed. If you renamed this door, give it this name again. If it is missing, run qbox.sql of txAdminRecipe'):format(doorId))
+            return
+        end
+        doorId = door.id
+    end
+
+    exports.ox_doorlock:setDoorState(doorId, false)
+end
+
 local function getDoorCoords(doorId)
-    if doorId == 6 then return sharedConfig.bigBanks.pacific.coords[1], 'card' end
+    if doorId == 'BigBankRedCardDoor' then return sharedConfig.bigBanks.pacific.coords[1], 'card' end
 
     for _, bank in pairs(sharedConfig.bigBanks) do
         for i = 1, #bank.thermite do
@@ -513,7 +527,7 @@ RegisterNetEvent('qbx_bankrobbery:server:removeBankCard', function(number)
     if number == '01' then
         bankAuthorizations[src] = { bankId = bankId, expires = os.time() + 30 }
     else
-        gateAuthorizations[src] = { doorId = 6, expires = os.time() + 30 }
+        gateAuthorizations[src] = { doorId = 'BigBankRedCardDoor', expires = os.time() + 30 }
     end
 end)
 
@@ -530,7 +544,7 @@ RegisterNetEvent('thermite:StartServerFire', function()
 end)
 
 RegisterNetEvent('qbx_bankrobbery:server:OpenGate', function(currentGate, state)
-    if type(currentGate) ~= 'number' or state ~= false then return end
+    if state ~= false then return end
 
     local coords, authorizationType = getDoorCoords(currentGate)
     if not coords then return end
@@ -547,7 +561,7 @@ RegisterNetEvent('qbx_bankrobbery:server:OpenGate', function(currentGate, state)
         thermiteAuthorizations[source] = nil
     end
 
-    exports.ox_doorlock:setDoorState(currentGate, false)
+    unlockDoor(currentGate)
 end)
 
 RegisterNetEvent('thermite:StopFires', function()

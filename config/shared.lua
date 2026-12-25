@@ -163,7 +163,7 @@ return {
             thermite = {
                 [1] = {coords = vec3(-106.11, 6475.36, 31.62),
                     isOpened = false,
-                    doorId = 5},
+                    doorId = 'PaletoThermiteDoor'}, -- name or ID of the door in ox_doorlock
             },
             camId = 26,
             isOpened = false,
@@ -191,8 +191,8 @@ return {
                 open = 70.00001
             },
             thermite = {
-                [1] = {coords = vec3(252.55, 221.15, 101.68), isOpened = false, doorId = 2},
-                [2] = {coords = vec3(261.15, 215.21, 101.68), isOpened = false, doorId = 3},
+                [1] = {coords = vec3(252.55, 221.15, 101.68), isOpened = false, doorId = 'BigBankThermite1'},
+                [2] = {coords = vec3(261.15, 215.21, 101.68), isOpened = false, doorId = 'BigBankThermite2'},
             },
             camId = 26,
             isOpened = false,
