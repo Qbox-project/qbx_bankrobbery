@@ -38,6 +38,7 @@ RegisterNetEvent('qbx_bankrobbery:UseBankcardA', function()
         if copsCalled or not paletoConfig.alarm then return end
         TriggerServerEvent('qbx_bankrobbery:server:callCops', 'paleto', 0, paletoConfig.coords)
         copsCalled = true
+        SetTimeout(60000 * config.outlawCooldown, function() copsCalled = false end)
     else -- if canceled
         exports.qbx_core:Notify(locale('error.cancel_message'), 'error')
     end
