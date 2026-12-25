@@ -7,6 +7,7 @@
   "error": {
     "cancel_message": "İptal edildi",
     "safe_too_strong": "Görünüşe göre kasa kilidi çok güçlü...",
+    "safe_unavailable": "Bu kasa şu anda açılamıyor",
     "missing_item": "Eksik bir eşyan var...",
     "bank_already_open": "Banka zaten açık...",
     "minimum_police_required": "En az %s polis gerekli",

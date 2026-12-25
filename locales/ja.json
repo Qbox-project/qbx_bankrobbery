@@ -7,6 +7,7 @@
     "error": {
         "cancel_message": "キャンセルしました",
         "safe_too_strong": "金庫のロックが強すぎます...",
+        "safe_unavailable": "この金庫は現在開けられません",
         "missing_item": "必要なアイテムが不足しています...",
         "bank_already_open": "銀行はすでに開いています...",
         "minimum_police_required": "最低 %s 人の警察が必要です",

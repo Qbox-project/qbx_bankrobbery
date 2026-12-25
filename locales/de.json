@@ -7,6 +7,7 @@
     "error": {
         "cancel_message": "Abgebrochen",
         "safe_too_strong": "Scheint als wäre das Schloss zu sicher...",
+        "safe_unavailable": "Dieser Safe kann gerade nicht geöffnet werden",
         "missing_item": "Dir fehlt ein Gegenstand...",
         "bank_already_open": "Bereits geöffnet...",
         "minimum_police_required": "Mindestens %s Polizisten benötigt",

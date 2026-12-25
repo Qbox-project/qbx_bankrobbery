@@ -7,6 +7,7 @@
     "error": {
         "cancel_message": "Cancelado",
         "safe_too_strong": "Parece que a fechadura do cofre é muito forte...",
+        "safe_unavailable": "Este cofre não pode ser aberto agora",
         "missing_item": "Falta-te um item...",
         "bank_already_open": "O banco já está aberto...",
         "minimum_police_required": "São necessários no mínimo %s polícias",

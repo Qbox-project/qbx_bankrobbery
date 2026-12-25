@@ -7,6 +7,7 @@
     "error": {
         "cancel_message": "Annulleret",
         "safe_too_strong": "Det ser ud til, at safelåsen er for stærk...",
+        "safe_unavailable": "Pengeskabet kan ikke åbnes lige nu",
         "missing_item": "Du mangler en genstand...",
         "bank_already_open": "Banken er allerede åben...",
         "minimum_police_required": "Mindst %s politi er påkrævet",

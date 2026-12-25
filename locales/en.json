@@ -7,6 +7,7 @@
     "error": {
         "cancel_message": "Cancelled",
         "safe_too_strong": "Looks like the safe lock is too strong...",
+        "safe_unavailable": "This safe cannot be opened right now",
         "missing_item": "You're missing an item...",
         "bank_already_open": "The bank is already open...",
         "minimum_police_required": "Minimum of %s police required",
