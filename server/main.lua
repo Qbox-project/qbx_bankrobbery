@@ -219,6 +219,17 @@ RegisterNetEvent('qbx_bankrobbery:server:setBankState', function(bankId)
 end)
 
 ---@param source number
+local function releaseLockers(source)
+    for locker, session in pairs(lockerSessions) do
+        if session.source == source then
+            locker.isBusy = false
+            lockerSessions[locker] = nil
+            TriggerClientEvent('qbx_bankrobbery:client:setLockerState', -1, session.bankId, session.lockerId, 'isBusy', false)
+        end
+    end
+end
+
+---@param source number
 ---@param bankId string | number
 ---@param lockerId number
 ---@return boolean claimed
@@ -228,6 +239,7 @@ local function claimLocker(source, bankId, lockerId)
     if locker.isOpened or locker.isBusy or lockerSessions[locker] then return false end
     if bankType ~= 'small' and exports.ox_inventory:Search(source, 'count', 'drill') < 1 then return false end
 
+    releaseLockers(source)
     locker.isBusy = true
     lockerSessions[locker] = {
         source = source,
@@ -610,14 +622,7 @@ AddEventHandler('playerDropped', function()
     bankAuthorizations[source] = nil
     gateAuthorizations[source] = nil
     thermiteAuthorizations[source] = nil
-
-    for locker, session in pairs(lockerSessions) do
-        if session.source == source then
-            locker.isBusy = false
-            lockerSessions[locker] = nil
-            TriggerClientEvent('qbx_bankrobbery:client:setLockerState', -1, session.bankId, session.lockerId, 'isBusy', false)
-        end
-    end
+    releaseLockers(source)
 
     for _, bank in pairs(sharedConfig.smallBanks) do
         for _, locker in pairs(bank.lockers) do
