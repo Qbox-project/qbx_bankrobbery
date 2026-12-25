@@ -47,6 +47,7 @@ RegisterNetEvent('qbx_bankrobbery:UseBankcardB', function()
         if copsCalled or not pacificConfig.alarm then return end
         TriggerServerEvent('qbx_bankrobbery:server:callCops', 'pacific', 0, pacificConfig.coords)
         copsCalled = true
+        SetTimeout(60000 * config.outlawCooldown, function() copsCalled = false end)
     else
         exports.qbx_core:Notify(locale('error.cancel_message'), 'error')
     end
@@ -84,6 +85,7 @@ RegisterNetEvent('electronickit:UseElectronickit', function()
                         if copsCalled or not pacificConfig.alarm then return end
                         TriggerServerEvent('qbx_bankrobbery:server:callCops', 'pacific', 0, pos)
                         copsCalled = true
+                        SetTimeout(60000 * config.outlawCooldown, function() copsCalled = false end)
                     else
                         exports.qbx_core:Notify(locale('error.cancel_message'), 'error')
                     end
