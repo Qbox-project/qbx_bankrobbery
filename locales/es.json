@@ -1,6 +1,6 @@
 {
     "success": {
-        "success_message": "Se han fundido los fusibles",
+        "success_message": "Completado con éxito",
         "fuses_are_blown": "Los fusibles se han fundido",
         "door_has_opened": "La puerta se ha abierto"
     },
@@ -22,7 +22,7 @@
         "fleeca_robbery_alert": "Intento de robo en el banco de Fleeca",
         "paleto_robbery_alert": "Intento de atraco a la Caja de Ahorros del Condado de Blaine",
         "pacific_robbery_alert": "Intento de robo en el Pacific Standard Bank",
-        "break_safe_open_target": "Romper caja fuerte abierta",
+        "break_safe_open_option_target": "Romper la caja fuerte",
         "break_safe_open_option_drawtext": "[E] Romper la caja fuerte",
         "validating_bankcard": "Validando tarjeta...",
         "thermite_detonating_in_seconds": "La termita estallará en %s segundo(s)",
