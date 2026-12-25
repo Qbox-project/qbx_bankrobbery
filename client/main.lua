@@ -16,11 +16,20 @@ AddEventHandler('onResourceStop', function(resource)
     ResetBankDoors()
 end)
 
+-- in place, because the other client files hold references to the nested tables
+local function copyInto(target, values)
+    for k, v in pairs(values) do
+        if type(v) == 'table' and type(target[k]) == 'table' then
+            copyInto(target[k], v)
+        else
+            target[k] = v
+        end
+    end
+end
+
 RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
     local config1, config2, config3 = lib.callback.await('qbx_bankrobbery:server:GetConfig', false)
-    sharedConfig.powerStations = config1
-    sharedConfig.bigBanks = config2
-    sharedConfig.smallBanks = config3
+    copyInto(sharedConfig, {powerStations = config1, bigBanks = config2, smallBanks = config3})
     ResetBankDoors()
     isLoggedIn = true
 end)
