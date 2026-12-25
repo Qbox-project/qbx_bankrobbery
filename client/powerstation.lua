@@ -47,13 +47,14 @@ RegisterNetEvent('thermite:UseThermite', function()
         if dist < 1.5 then
             if CurrentCops >= config.minThermitePolice then
                 if not powerStationConfig[closestStation].hit then
+                    currentStation = closestStation
+                    currentGate = 0
                     lib.playAnim(cache.ped, 'weapon@w_sp_jerrycan', 'fire', 3.0, 3.9, 180, 49, 0, false, false, false)
                     SetNuiFocus(true, true)
                     SendNUIMessage({
                         action = 'openThermite',
                         amount = math.random(5, 10),
                     })
-                    currentStation = closestStation
                 else
                     exports.qbx_core:Notify(locale('error.fuses_already_blown'), 'error')
                 end
@@ -67,6 +68,7 @@ RegisterNetEvent('thermite:UseThermite', function()
         end
         TriggerServerEvent('evidence:server:CreateFingerDrop', pos)
         if CurrentCops >= config.minThermitePolice then
+            currentStation = 0
             currentGate = CurrentThermiteGate
             lib.playAnim(cache.ped, 'weapon@w_sp_jerrycan', 'fire', 3.0, 3.9, -1, 49, 0, false, false, false)
             SetNuiFocus(true, true)
@@ -102,6 +104,7 @@ RegisterNUICallback('thermitefailed', function(_, cb)
 end)
 
 RegisterNUICallback('thermitesuccess', function(_, cb)
+    local station, gate = currentStation, currentGate
     local success = lib.callback.await('thermite:server:check', false, true)
     if success then
         ClearPedTasks(cache.ped)
@@ -114,13 +117,12 @@ RegisterNUICallback('thermitesuccess', function(_, cb)
         end
         local randTime = math.random(10000, 15000)
         createFire(coords, randTime)
-        if currentStation ~= 0 then
+        if station ~= 0 then
             exports.qbx_core:Notify(locale('success.fuses_are_blown'), 'success')
-            TriggerServerEvent('qbx_bankrobbery:server:SetStationStatus', currentStation, true)
-        elseif currentGate ~= 0 then
+            TriggerServerEvent('qbx_bankrobbery:server:SetStationStatus', station, true)
+        elseif gate ~= 0 then
             exports.qbx_core:Notify(locale('success.door_has_opened'), 'success')
-            TriggerServerEvent('qbx_bankrobbery:server:OpenGate', currentGate, false)
-            currentGate = 0
+            TriggerServerEvent('qbx_bankrobbery:server:OpenGate', gate, false)
         end
     end
     cb('ok')
